@@ -1,0 +1,128 @@
+/* src/components/TicketList.css */
+
+/* 1. Center the Container */
+.ticket-list-container {
+    max-width: 1200px; /* Increased max-width for more horizontal space */
+    width: 95%; /* Responsive width */
+    margin: 40px auto; /* Centering the container horizontally */
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+}
+
+h2 {
+    color: #333;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-align: center; /* Center the heading */
+}
+
+/* 2. Responsive Card Layout (CSS Grid) */
+.ticket-list {
+    list-style: none;
+    padding: 0;
+    
+    /* Use CSS Grid for responsive wrapping cards */
+    display: grid;
+    /* This creates columns that are at least 300px wide, and wraps them */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px; /* Space between cards */
+}
+
+.ticket-item {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 0; /* Remove vertical margin from previous setup */
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Card shadow */
+    transition: background-color 0.3s ease, border-left 0.3s ease, transform 0.2s;
+    background-color: white; /* Ensure cards have a white background */
+}
+
+.ticket-item:hover {
+    transform: translateY(-2px); /* Slight lift on hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Simulate animation for a new ticket received via SignalR */
+.ticket-list li:first-child {
+    background-color: #e8f5e9; /* Light Green for new item */
+    border-left: 5px solid #4CAF50;
+    animation: highlightNew 0.5s ease-out 1;
+}
+
+@keyframes highlightNew {
+    from { background-color: #fffde7; /* Brighter initial flash */ }
+    to { background-color: #e8f5e9; }
+}
+
+/* --- Status Bar and Tag Styles (Kept largely the same) --- */
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    margin-bottom: 15px;
+    border-top: 1px solid #eee;
+}
+
+.live-indicator {
+    padding: 4px 10px;
+    border-radius: 15px;
+    background-color: #e57373; 
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    animation: pulse 1.5s infinite; 
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(229, 115, 115, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(229, 115, 115, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(229, 115, 115, 0); }
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.ticket-title {
+    font-weight: bold;
+    color: #007bff;
+    margin-bottom: 5px;
+}
+
+.ticket-description {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+
+.status-tag {
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    color: white;
+    font-weight: bold;
+}
+
+.status-Open .status-tag { background-color: #ff9800; }
+.status-In-Progress .status-tag { background-color: #2196f3; }
+.status-Closed .status-tag { background-color: #4CAF50; }
+.status-New .status-tag { background-color: #e91e63; }
+
+.error-state, .loading-state {
+    padding: 15px;
+    background-color: #ffebee;
+    border: 1px solid #f44336;
+    color: #f44336;
+    border-radius: 4px;
+    text-align: center;
+}

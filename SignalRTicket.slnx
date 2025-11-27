@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/SignalRTicket.API/">
+    <Project Path="SignalRTicketApi/SignalRTicketApi/SignalRTicketApi.csproj" />
+  </Folder>
+  <Project Path="SignalRTicket/SignalRTicket.csproj" />
+</Solution>
