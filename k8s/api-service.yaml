@@ -1,0 +1,14 @@
+# API Service (External Access)
+# LoadBalancer exposes the API on localhost:7255 (Docker Desktop provides this)
+apiVersion: v1
+kind: Service
+metadata:
+  name: signalrticket-api
+  namespace: signalrticket
+spec:
+  selector:
+    app: signalrticket-api  # Routes to API pods
+  ports:
+  - port: 7255  # External port (accessible at localhost:7255)
+    targetPort: 8080  # Container port
+  type: LoadBalancer  # External service (Docker Desktop maps to localhost)

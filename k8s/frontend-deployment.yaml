@@ -1,0 +1,23 @@
+# React Frontend Deployment (Nginx)
+# Manages 3 frontend pods for high availability and load distribution
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: signalrticket-frontend
+  namespace: signalrticket
+spec:
+  replicas: 3  # 3 instances for redundancy and load balancing
+  selector:
+    matchLabels:
+      app: signalrticket-frontend
+  template:
+    metadata:
+      labels:
+        app: signalrticket-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: signalrticket-frontend:latest  # Custom built image (Vite build + Nginx)
+        imagePullPolicy: Never  # Use local image (not from registry)
+        ports:
+        - containerPort: 80  # Nginx serves on port 80

@@ -1,0 +1,7 @@
+# Kubernetes Namespace for SignalRTicket application
+# Namespaces provide logical isolation and resource organization
+# All application resources (pods, services, PVCs) will be deployed here
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: signalrticket

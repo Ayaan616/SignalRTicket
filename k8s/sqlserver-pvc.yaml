@@ -1,0 +1,13 @@
+# PersistentVolumeClaim for SQL Server database files
+# This ensures data persists even if the SQL Server pod is deleted or restarted
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sqlserver-pvc
+  namespace: signalrticket
+spec:
+  accessModes:
+    - ReadWriteOnce  # Can be mounted by a single node for read/write
+  resources:
+    requests:
+      storage: 5Gi  # Request 5GB of storage for database files

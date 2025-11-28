@@ -1,0 +1,15 @@
+# SQL Server Service (Internal Only)
+# ClusterIP makes SQL Server accessible only within the Kubernetes cluster
+# The API connects to this service using the DNS name "sqlserver"
+apiVersion: v1
+kind: Service
+metadata:
+  name: sqlserver
+  namespace: signalrticket
+spec:
+  selector:
+    app: sqlserver  # Routes traffic to pods with this label
+  ports:
+  - port: 1433  # Service port
+    targetPort: 1433  # Container port
+  type: ClusterIP  # Internal service (not exposed outside cluster)

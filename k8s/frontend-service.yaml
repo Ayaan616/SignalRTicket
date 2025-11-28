@@ -1,0 +1,15 @@
+# Frontend Service (External Access with Load Balancing)
+# LoadBalancer automatically distributes traffic across all 3 frontend pods
+# Accessible at localhost:5173 on Docker Desktop
+apiVersion: v1
+kind: Service
+metadata:
+  name: signalrticket-frontend
+  namespace: signalrticket
+spec:
+  selector:
+    app: signalrticket-frontend  # Selects all frontend pods
+  ports:
+  - port: 5173  # External port (accessible at localhost:5173)
+    targetPort: 80  # Container port (Nginx)
+  type: LoadBalancer  # External service with automatic load balancing

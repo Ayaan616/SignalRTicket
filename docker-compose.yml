@@ -1,39 +1,46 @@
+# Docker Compose configuration for SignalRTicket application
+# This file orchestrates three services: API, Frontend, and SQL Server
+
 services:
+  # ASP.NET Core Web API service
   signalrticket-api:
     build:
-      context: .
-      dockerfile: SignalRTicket/Dockerfile
+      context: .  # Build context is the repository root
+      dockerfile: SignalRTicket/Dockerfile  # Path to API Dockerfile
     ports:
-      - "7255:8080"
+      - "7255:8080"  # Maps host port 7255 to container port 8080
     environment:
-      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_ENVIRONMENT=Development  # Enable development mode features
+      # Connection string pointing to the 'sqlserver' service (Docker DNS)
       - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=TicketDb;User Id=sa;Password=YourStrong@Password;TrustServerCertificate=True;
     depends_on:
-      - sqlserver
+      - sqlserver  # Ensures SQL Server starts before API
     volumes:
-      - ticket_data:/app/data
+      - ticket_data:/app/data  # Persistent storage for any file-based data
 
+  # React frontend service (Vite + Nginx)
   signalrticket-frontend:
     build:
-      context: signalr-client
-      dockerfile: Dockerfile
+      context: signalr-client  # Build context is the frontend directory
+      dockerfile: Dockerfile  # Multi-stage build: Node build → Nginx serve
     ports:
-      - "5173:80"
+      - "5173:80"  # Maps host port 5173 to Nginx port 80
     depends_on:
-      - signalrticket-api
+      - signalrticket-api  # Ensures API starts before frontend
 
+  # Microsoft SQL Server 2022 database
   sqlserver:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    user: root
+    image: mcr.microsoft.com/mssql/server:2022-latest  # Official Microsoft image
+    user: root  # Required for SQL Server to write to mounted volumes
     environment:
-
-      - ACCEPT_EULA=Y
-      - MSSQL_SA_PASSWORD=YourStrong@Password
+      - ACCEPT_EULA=Y  # Accept SQL Server End-User License Agreement
+      - MSSQL_SA_PASSWORD=YourStrong@Password  # SA (admin) password
     ports:
-      - "1433:1433"
+      - "1433:1433"  # Expose SQL Server port for external connections
     volumes:
-      - sql_data:/var/opt/mssql/data
+      - sql_data:/var/opt/mssql/data  # Persist database files
 
+# Named volumes for persistent storage
 volumes:
-  ticket_data:
-  sql_data:
+  ticket_data:  # API data volume
+  sql_data:  # SQL Server database files

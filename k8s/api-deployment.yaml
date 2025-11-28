@@ -1,0 +1,29 @@
+# ASP.NET Core Web API Deployment
+# Manages the API pod that serves the REST endpoints and SignalR hub
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: signalrticket-api
+  namespace: signalrticket
+spec:
+  replicas: 1  # Single API instance
+  selector:
+    matchLabels:
+      app: signalrticket-api
+  template:
+    metadata:
+      labels:
+        app: signalrticket-api
+    spec:
+      containers:
+      - name: api
+        image: signalrticket-api:latest  # Custom built image
+        imagePullPolicy: Never  # Don't pull from registry (use local image)
+        ports:
+        - containerPort: 8080  # API listens on port 8080
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: "Development"  # Enable dev features (Swagger, detailed errors)
+        - name: ConnectionStrings__DefaultConnection
+          # Connection string uses Kubernetes DNS: "sqlserver" resolves to SQL Server service
+          value: "Server=sqlserver;Database=TicketDb;User Id=sa;Password=YourStrong@Password;TrustServerCertificate=True;"

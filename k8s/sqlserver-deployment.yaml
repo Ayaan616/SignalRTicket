@@ -1,0 +1,38 @@
+# SQL Server 2022 Deployment
+# Manages the SQL Server pod lifecycle and configuration
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sqlserver
+  namespace: signalrticket
+spec:
+  replicas: 1  # Single SQL Server instance (stateful workload)
+  selector:
+    matchLabels:
+      app: sqlserver  # Selector to match pods
+  template:
+    metadata:
+      labels:
+        app: sqlserver  # Pod label for service discovery
+    spec:
+      containers:
+      - name: sqlserver
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        ports:
+        - containerPort: 1433  # SQL Server default port
+        env:
+        - name: ACCEPT_EULA
+          value: "Y"  # Accept Microsoft SQL Server EULA
+        - name: MSSQL_SA_PASSWORD
+          value: "YourStrong@Password"  # SA admin password
+        - name: MSSQL_PID
+          value: "Developer"  # SQL Server edition (free Developer edition)
+        volumeMounts:
+        - name: sqlserver-data
+          mountPath: /var/opt/mssql/data  # Mount path for database files
+        securityContext:
+          runAsUser: 0  # Run as root (required for SQL Server file permissions)
+      volumes:
+      - name: sqlserver-data
+        persistentVolumeClaim:
+          claimName: sqlserver-pvc  # Reference to PVC for persistent storage

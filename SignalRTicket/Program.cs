@@ -50,18 +50,40 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Ensure Database is Created
+// Ensure Database is Created (with retry for Kubernetes)
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<TicketDbContext>();
-    // Wait for SQL Server to be ready (simple retry logic could be added here, but for now we assume it's up or we restart)
-    try 
+    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    
+    int retries = 10;
+    int delay = 2000; // Start with 2 seconds
+    
+    for (int i = 0; i < retries; i++)
     {
-        dbContext.Database.EnsureCreated();
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"Database creation failed: {ex.Message}");
+        try 
+        {
+            logger.LogInformation($"Attempting to create database (attempt {i + 1}/{retries})...");
+            dbContext.Database.EnsureCreated();
+            logger.LogInformation("Database created successfully!");
+            break;
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning($"Database creation attempt {i + 1} failed: {ex.Message}");
+            
+            if (i < retries - 1)
+            {
+                logger.LogInformation($"Retrying in {delay}ms...");
+                Thread.Sleep(delay);
+                delay *= 2; // Exponential backoff
+            }
+            else
+            {
+                logger.LogError($"Database creation failed after {retries} attempts: {ex.Message}");
+                throw; // Re-throw on final attempt
+            }
+        }
     }
 }
 
