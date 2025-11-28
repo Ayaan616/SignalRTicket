@@ -7,11 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="MediatR" Version="13.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="10.0.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SignalRTicketApi\SignalRTicketApi\SignalRTicketApi.csproj" />
+    <ProjectReference Include="..\SignalRTicket.Application\SignalRTicket.Application.csproj" />
+    <ProjectReference Include="..\SignalRTicket.Infrastructure\SignalRTicket.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

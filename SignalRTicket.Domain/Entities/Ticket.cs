@@ -1,4 +1,4 @@
-﻿namespace SignalRTicketApi.Models
+namespace SignalRTicket.Domain.Entities
 {
     public class Ticket
     {

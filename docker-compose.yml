@@ -1,0 +1,39 @@
+services:
+  signalrticket-api:
+    build:
+      context: .
+      dockerfile: SignalRTicket/Dockerfile
+    ports:
+      - "7255:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=TicketDb;User Id=sa;Password=YourStrong@Password;TrustServerCertificate=True;
+    depends_on:
+      - sqlserver
+    volumes:
+      - ticket_data:/app/data
+
+  signalrticket-frontend:
+    build:
+      context: signalr-client
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - signalrticket-api
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    user: root
+    environment:
+
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrong@Password
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql/data
+
+volumes:
+  ticket_data:
+  sql_data:

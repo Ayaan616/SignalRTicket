@@ -11,6 +11,9 @@
   },
   "dependencies": {
     "@microsoft/signalr": "^10.0.0",
+    "@microsoft/signalr-protocol-msgpack": "^10.0.0",
+    "@fluentui/react-components": "^9.46.3",
+    "@fluentui/react-icons": "^2.0.228",
     "@reduxjs/toolkit": "^2.11.0",
     "axios": "^1.13.2",
     "react": "^19.2.0",

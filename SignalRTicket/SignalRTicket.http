@@ -1,6 +1,0 @@
-@SignalRTicket_HostAddress = http://localhost:5248
-
-GET {{SignalRTicket_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

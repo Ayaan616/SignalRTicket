@@ -1,7 +1,10 @@
 ﻿using Microsoft.AspNetCore.SignalR;
-using SignalRTicketApi.Models;
+using SignalRTicket.Domain.Entities;
 
-namespace SignalRTicketApi.Hubs
+
+
+namespace SignalRTicket.Hubs
+
 {
     public interface ITicketClient
     {
